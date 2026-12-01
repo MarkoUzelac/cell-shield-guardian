@@ -2,11 +2,11 @@
 export const network = {
   header: {
     title: 'Mrežna inteligencija',
-    subtitle: 'Analiza operatera, testiranje brzine i sigurnosni nadzor',
+    subtitle: 'Mrežni podaci iz preglednika i testovi veze uz privolu',
   },
   disclaimer: {
     title: 'Samo edukativne informacije',
-    body: 'Ova stranica pruža mrežnu dijagnostiku i edukativne informacije o potencijalnim sigurnosnim rizicima. Prikazani pokazatelji su informativni i NISU konačan dokaz nadzora ili napada. Većina anomalija ima bezazlena objašnjenja.',
+    body: 'Ova web-aplikacija ne može čitati IMSI/TMSI sa SIM-a, MCC/MNC, ID bazne stanice, radijska mjerenja basebanda ni Android TelephonyManager podatke. Procjene preglednika i podaci javne IP adrese nisu mobilna radio-telemetrija te ne mogu otkriti IMSI hvatač niti dokazati napad degradacijom mreže.',
   },
   consent: {
     enableTitle: 'Omogućiti mrežnu dijagnostiku?',
@@ -34,8 +34,8 @@ export const network = {
     estimationDescription: 'Rezultati temeljeni na procjeni mreže preglednika',
   },
   statusCards: {
-    networkType: 'Vrsta mreže',
-    ispCarrier: 'ISP/operater',
+    networkType: 'Kategorija veze preglednika',
+    ispCarrier: 'Organizacija javne IP adrese',
     latency: 'Latencija',
     estBandwidth: 'Procj. propusnost',
     unknown: 'Nepoznato',
@@ -45,7 +45,7 @@ export const network = {
   tabs: {
     security: 'Sigurnosna analiza',
     speed: 'Test brzine',
-    carrier: 'Podaci o operateru',
+    carrier: 'IP i podaci preglednika',
     frequencies: 'Frekvencije',
   },
   security: {
@@ -68,15 +68,17 @@ export const network = {
       },
       networkType: {
         name: 'Generacija mreže',
-        description: 'Povezano putem {{type}} mreže',
-        detailsWarning2g: 'UPOZORENJE: 2G mreže imaju slabu enkripciju i podložne su IMSI hvatačima',
-        detailsCaution3g: 'OPREZ: 3G ima poznate ranjivosti',
-        detailsSecure: '4G/5G mreže imaju jaču enkripciju',
+        description: 'Kategorija kvalitete veze koju prijavljuje preglednik: {{type}}. To nije generacija mobilne radio-mreže.',
+        detailsWarning2g: 'Nije dostupno u ovoj verziji preglednika.',
+        detailsCaution3g: 'Nije dostupno u ovoj verziji preglednika.',
+        detailsSecure: 'Nije dostupno u ovoj verziji preglednika.',
+        detailsUnavailable: 'Preglednik ne može provjeriti mobilnu radio-tehnologiju, identifikatore SIM-a, Cell ID, jačinu radio-signala ni stanje basebanda. Potreban je native Android izvor telemetrije.',
       },
       downgradeRisk: {
         name: 'Rizik od napada degradacijom',
-        descriptionAlert: 'UPOZORENJE: Moguće doživljavate prisilnu degradaciju mreže',
-        descriptionSafe: 'Prisilna degradacija nije otkrivena',
+        descriptionAlert: 'Nije dostupno u ovoj verziji preglednika',
+        descriptionSafe: 'Nije dostupno u ovoj verziji preglednika',
+        descriptionUnavailable: 'Trenutni API-ji preglednika ne mogu utvrditi je li došlo do degradacije mobilne radio-veze.',
         details: 'IMSI hvatači često prisiljavaju telefone na spajanje putem 2G radi lakšeg presretanja',
       },
       latency: {
@@ -138,7 +140,7 @@ export const network = {
   },
   carrier: {
     title: 'Informacije o operateru i mreži',
-    description: 'Detalji o vašoj trenutnoj mrežnoj vezi',
+    description: 'Samo kontekst javne IP adrese i veze preglednika; ne prikazuje SIM ni stvarno spojenog mobilnog operatera.',
     ipAddress: 'IP adresa',
     ispOrganization: 'ISP/organizacija',
     asn: 'ASN',
@@ -156,7 +158,7 @@ export const network = {
     disabled: 'Onemogućeno',
     notAvailable: 'N/D',
     mobileOperatorsIn: 'Mobilni operateri u zemlji {{country}}',
-    mobileOperatorsDescription: 'MCC {{mcc}} \u00b7 operateri koji djeluju u vašem mjestu',
+    mobileOperatorsDescription: 'Javni imenik operatera u zemlji {{country}} (MCC {{mcc}}); ne identificira SIM ni stvarno spojenog mobilnog operatera.'
     refreshButton: 'Osvježi informacije',
     refreshedToastTitle: 'Podaci o operateru osvježeni',
   },
