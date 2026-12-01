@@ -251,12 +251,8 @@ const NetworkIntelligencePage = () => {
 
   const getNetworkTypeRisk = (_type?: string): SecurityIndicator['status'] => 'unknown';
 
-  const getLatencyRisk = (rtt?: number): SecurityIndicator['status'] => {
-    if (!rtt) return 'unknown';
-    if (rtt < 100) return 'safe';
-    if (rtt < 300) return 'warning';
-    return 'danger';
-  };
+  // Browser RTT is connection timing, not a radio-security indicator.
+  const getLatencyRisk = (_rtt?: number): SecurityIndicator['status'] => 'unknown';
 
   const getStatusColor = (status: SecurityIndicator['status']) => {
     switch (status) {
