@@ -1,0 +1,58 @@
+name: Validate no simulated radio telemetry
+
+on:
+  push:
+    branches:
+      - fix/no-simulated-radio-threats-2026-12-01
+    paths:
+      - ".github/workflows/validate-no-simulated-radio-threats.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: cellguardian-no-synthetic-radio
+  cancel-in-progress: false
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Checkout isolated safety-fix branch
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+
+      - name: Install locked dependencies
+        run: npm ci
+
+      - name: Reject synthetic radio and threat measurements
+        shell: bash
+        run: |
+          set -euo pipefail
+          if grep -nE "Math\\.random|generateIMSIForCountry|getRandomOperator" \
+            src/lib/mockData.ts \
+            src/lib/worldOperators.ts \
+            src/components/dashboard/RadarDisplay.tsx \
+            src/pages/NetworkIntelligencePage.tsx \
+            src/components/network/SpeedTestPanel.tsx; then
+            echo "::error::Synthetic random data is not allowed in radio or security measurements."
+            exit 1
+          fi
+
+      - name: Lint
+        run: npm run lint
+
+      - name: TypeScript
+        run: npx tsc --noEmit -p tsconfig.app.json
+
+      - name: Production build
+        run: npm run build

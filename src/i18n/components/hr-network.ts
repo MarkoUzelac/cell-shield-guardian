@@ -5,6 +5,7 @@ export const network = {
   speedTest: {
     enableDiagnosticsFirst: 'Najprije omogućite dijagnostiku',
     testCancelled: 'Test otkazan',
+    testFailed: 'Mjerenje nije dovršeno. Nije izrađen procijenjeni ni simulirani rezultat.'
     speedTestComplete: 'Test brzine završen',
     speedTestCompleteDescription: '↓{{download}} ↑{{upload}} Mb/s',
     title: 'Precizni test brzine',
@@ -17,12 +18,13 @@ export const network = {
     tapToStart: 'Dodirnite za početak',
     downMbps: 'Mb/s preuzimanje',
     upMbps: 'Mb/s slanje',
-    msLatency: 'ms latencija',
+    msLatency: 'ms HTTP latencija',
     msJitter: 'ms jitter',
     streaming4k: '4K strujanje',
     videoCalls: 'Video pozivi',
     gaming: 'Igranje',
-    securityCheck: 'Sigurnosna provjera',
+    securityCheck: 'Sigurnosna procjena',
+    securityNotAssessed: 'Test brzine to ne procjenjuje',
     ready: '✓ Spremno',
     possible: '~ Moguće',
     insufficient: '✗ Nedovoljno',

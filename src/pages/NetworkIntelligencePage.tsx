@@ -63,23 +63,6 @@ interface NetworkInfo {
   type?: string;
 }
 
-interface CarrierInfo {
-  name: string;
-  mcc: string;
-  mnc: string;
-  country: string;
-  technology: string;
-  isRoaming: boolean;
-}
-
-interface SpeedTestResult {
-  download: number;
-  upload: number;
-  latency: number;
-  jitter: number;
-  timestamp: Date;
-}
-
 interface SecurityIndicator {
   id: string;
   name: string;
@@ -101,10 +84,6 @@ const NetworkIntelligencePage = () => {
   const { toast } = useToast();
   const { t } = useTranslation();
   const [networkInfo, setNetworkInfo] = useState<NetworkInfo | null>(null);
-  const [carrierInfo, setCarrierInfo] = useState<CarrierInfo | null>(null);
-  const [speedTest, setSpeedTest] = useState<SpeedTestResult | null>(null);
-  const [isTestingSpeed, setIsTestingSpeed] = useState(false);
-  const [speedProgress, setSpeedProgress] = useState(0);
   const [securityIndicators, setSecurityIndicators] = useState<SecurityIndicator[]>([]);
   const [ipInfo, setIpInfo] = useState<ValidatedIpInfo | null>(null);
   const [isLoading, setIsLoading] = useState(true);
@@ -164,7 +143,6 @@ const NetworkIntelligencePage = () => {
     localStorage.removeItem(NETWORK_CONSENT_KEY);
     setHasConsent(false);
     setIpInfo(null);
-    setCarrierInfo(null);
     toast({
       title: t('pages.network.consent.disabledToastTitle'),
       description: t('pages.network.consent.disabledToastDescription'),
@@ -202,15 +180,7 @@ const NetworkIntelligencePage = () => {
         const data = validationResult.data;
         setIpInfo(data);
         
-        // Set carrier info with sanitized data
-        setCarrierInfo({
-          name: sanitizeDisplayText(data.org) || 'Unknown Carrier',
-          mcc: sanitizeDisplayText(data.country_code) || 'N/A',
-          mnc: 'N/A',
-          country: sanitizeDisplayText(data.country_name) || 'Unknown',
-          technology: networkInfo?.effectiveType?.toUpperCase() || '4G',
-          isRoaming: false
-        });
+
       }
     } catch (error) {
       if (error instanceof Error && error.name === 'AbortError') {
@@ -242,19 +212,13 @@ const NetworkIntelligencePage = () => {
         name: t('pages.network.security.indicators.networkType.name'),
         status: getNetworkTypeRisk(networkInfo?.effectiveType),
         description: t('pages.network.security.indicators.networkType.description', { type: networkInfo?.effectiveType?.toUpperCase() || t('pages.network.statusCards.unknown') }),
-        details: networkInfo?.effectiveType === '2g' 
-          ? t('pages.network.security.indicators.networkType.detailsWarning2g')
-          : networkInfo?.effectiveType === '3g'
-          ? t('pages.network.security.indicators.networkType.detailsCaution3g')
-          : t('pages.network.security.indicators.networkType.detailsSecure')
+        details: t('pages.network.security.indicators.networkType.detailsUnavailable')
       },
       {
         id: 'downgrade_risk',
         name: t('pages.network.security.indicators.downgradeRisk.name'),
-        status: networkInfo?.effectiveType === '2g' ? 'danger' : 'safe',
-        description: networkInfo?.effectiveType === '2g'
-          ? t('pages.network.security.indicators.downgradeRisk.descriptionAlert')
-          : t('pages.network.security.indicators.downgradeRisk.descriptionSafe'),
+        status: 'unknown',
+        description: t('pages.network.security.indicators.downgradeRisk.descriptionUnavailable'),
         details: t('pages.network.security.indicators.downgradeRisk.details')
       },
       {
@@ -285,123 +249,10 @@ const NetworkIntelligencePage = () => {
     setSecurityIndicators(indicators);
   };
 
-  const getNetworkTypeRisk = (type?: string): SecurityIndicator['status'] => {
-    switch (type) {
-      case '4g':
-      case '5g':
-        return 'safe';
-      case '3g':
-        return 'warning';
-      case '2g':
-        return 'danger';
-      default:
-        return 'unknown';
-    }
-  };
+  const getNetworkTypeRisk = (_type?: string): SecurityIndicator['status'] => 'unknown';
 
-  const getLatencyRisk = (rtt?: number): SecurityIndicator['status'] => {
-    if (!rtt) return 'unknown';
-    if (rtt < 100) return 'safe';
-    if (rtt < 300) return 'warning';
-    return 'danger';
-  };
-
-  const runSpeedTest = async () => {
-    // Require consent for external API calls
-    if (!hasConsent) {
-      toast({
-        title: t('pages.network.consent.requiredToastTitle'),
-        description: t('pages.network.consent.requiredToastDescription'),
-        variant: "destructive"
-      });
-      return;
-    }
-
-    setIsTestingSpeed(true);
-    setSpeedProgress(0);
-
-    // Simulate speed test with realistic progression
-    const testDuration = 5000;
-    const startTime = Date.now();
-    
-    const progressInterval = setInterval(() => {
-      const elapsed = Date.now() - startTime;
-      const progress = Math.min((elapsed / testDuration) * 100, 100);
-      setSpeedProgress(progress);
-    }, 100);
-
-    // Create abort controller for timeout
-    const controller = new AbortController();
-    const timeoutId = setTimeout(() => controller.abort(), 10000); // 10 second timeout for speed test
-
-    try {
-      const downloadStart = performance.now();
-      
-      // Download a sample file to measure speed
-      const response = await fetch('https://httpbin.org/bytes/500000', { 
-        cache: 'no-store',
-        mode: 'cors',
-        signal: controller.signal
-      });
-      clearTimeout(timeoutId);
-      
-      if (response.ok) {
-        await response.blob();
-        const downloadEnd = performance.now();
-        const downloadTime = (downloadEnd - downloadStart) / 1000; // seconds
-        const downloadSpeed = (500000 * 8) / (downloadTime * 1000000); // Mbps
-
-        // Estimate other metrics based on Network API
-        const latency = networkInfo?.rtt || Math.random() * 50 + 10;
-        const jitter = Math.random() * 10 + 2;
-        
-        // Estimate upload as percentage of download
-        const uploadSpeed = downloadSpeed * (0.3 + Math.random() * 0.3);
-
-        setSpeedTest({
-          download: Math.round(downloadSpeed * 100) / 100,
-          upload: Math.round(uploadSpeed * 100) / 100,
-          latency: Math.round(latency),
-          jitter: Math.round(jitter * 10) / 10,
-          timestamp: new Date()
-        });
-
-        toast({
-          title: t('pages.network.speedTest.completeTitle'),
-          description: t('pages.network.speedTest.completeDescription', { speed: downloadSpeed.toFixed(2) }),
-        });
-      }
-    } catch (error) {
-      clearTimeout(timeoutId);
-      
-      if (error instanceof Error && error.name === 'AbortError') {
-        toast({
-          title: t('pages.network.errors.speedTestTimeoutTitle'),
-          description: t('pages.network.errors.speedTestTimeoutDescription'),
-          variant: "destructive"
-        });
-      } else {
-        // Fallback to simulated results based on Network API
-        setSpeedTest({
-          download: networkInfo?.downlink || Math.random() * 50 + 10,
-          upload: (networkInfo?.downlink || Math.random() * 50 + 10) * 0.3,
-          latency: networkInfo?.rtt || Math.random() * 50 + 10,
-          jitter: Math.random() * 10 + 2,
-          timestamp: new Date()
-        });
-        
-        toast({
-          title: t('pages.network.speedTest.completeTitle'),
-          description: t('pages.network.speedTest.estimationDescription'),
-          variant: "default"
-        });
-      }
-    }
-
-    clearInterval(progressInterval);
-    setSpeedProgress(100);
-    setIsTestingSpeed(false);
-  };
+  // Browser RTT is connection timing, not a radio-security indicator.
+  const getLatencyRisk = (_rtt?: number): SecurityIndicator['status'] => 'unknown';
 
   const getStatusColor = (status: SecurityIndicator['status']) => {
     switch (status) {
@@ -555,7 +406,7 @@ const NetworkIntelligencePage = () => {
                     </div>
                     <div>
                       <p className="text-sm text-muted-foreground">{t('pages.network.statusCards.latency')}</p>
-                      <p className="text-xl font-bold">{networkInfo?.rtt || speedTest?.latency || '--'} ms</p>
+                      <p className="text-xl font-bold">{networkInfo?.rtt ?? '--'} ms</p>
                     </div>
                   </div>
                 </div>

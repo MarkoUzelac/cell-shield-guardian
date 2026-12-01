@@ -23,7 +23,7 @@ export const IMSITable = ({ records, maxRows = 10, onSuspiciousRecord }: IMSITab
   const [lastAlertedId, setLastAlertedId] = useState<string | null>(null);
   const { playSound, isMuted, toggleMute } = useAlertSound();
 
-  const isLoading = records.length === 0;
+  const hasRecords = records.length > 0;
   const displayedRecords = records.slice(0, maxRows);
 
   // Play sound when new suspicious record appears
@@ -105,27 +105,10 @@ export const IMSITable = ({ records, maxRows = 10, onSuspiciousRecord }: IMSITab
         </div>
       </div>
 
+      {hasRecords ? (
+      <>
       {/* Mobile Card View */}
       <div className="md:hidden divide-y divide-border/50">
-        {isLoading ? (
-          <div className="space-y-0">
-            {Array.from({ length: 5 }).map((_, i) => (
-              <div key={i} className="p-3 space-y-2">
-                <div className="flex items-center justify-between">
-                  <div className="flex items-center gap-2">
-                    <div className="w-2.5 h-2.5 rounded-full animate-pulse bg-muted" />
-                    <div className="h-4 w-32 animate-pulse bg-muted rounded" />
-                  </div>
-                  <div className="h-4 w-12 animate-pulse bg-muted rounded" />
-                </div>
-                <div className="flex items-center justify-between">
-                  <div className="h-3 w-20 animate-pulse bg-muted rounded" />
-                  <div className="h-3 w-16 animate-pulse bg-muted rounded" />
-                </div>
-              </div>
-            ))}
-          </div>
-        ) : (
         <AnimatePresence mode="popLayout">
           {displayedRecords.map((record, index) => (
             <motion.div
@@ -177,7 +160,6 @@ export const IMSITable = ({ records, maxRows = 10, onSuspiciousRecord }: IMSITab
             </motion.div>
           ))}
         </AnimatePresence>
-        )}
       </div>
 
       {/* Desktop Table View */}
@@ -268,6 +250,14 @@ export const IMSITable = ({ records, maxRows = 10, onSuspiciousRecord }: IMSITab
           </tbody>
         </table>
       </div>
+
+      </>
+      ) : (
+        <div className="m-4 rounded-lg border border-dashed border-border bg-muted/20 p-5 text-center">
+          <p className="text-sm font-medium text-foreground">{t('components.dashboard.imsiTable.noRadioSourceTitle')}</p>
+          <p className="mt-1 text-xs leading-relaxed text-muted-foreground">{t('components.dashboard.imsiTable.noRadioSource')}</p>
+        </div>
+      )}
 
       {records.length > maxRows && (
         <div className="p-3 text-center border-t border-border">

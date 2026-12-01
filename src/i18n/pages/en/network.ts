@@ -2,15 +2,15 @@
 export const network = {
   header: {
     title: 'Network Intelligence',
-    subtitle: 'Carrier analysis, speed testing, and security monitoring',
+    subtitle: 'Browser-level network details and consent-based connection tests',
   },
   disclaimer: {
     title: 'Educational Information Only',
-    body: 'This page provides network diagnostics and educational information about potential security risks. The indicators shown are informational and NOT definitive proof of surveillance or attacks. Most anomalies have benign explanations.',
+    body: 'This web app cannot read SIM IMSI/TMSI, MCC/MNC, Cell ID, baseband radio measurements, or Android TelephonyManager data. Browser connection estimates and public-IP lookups are not cellular radio telemetry and cannot detect an IMSI catcher or prove a downgrade attack.',
   },
   consent: {
     enableTitle: 'Enable Network Diagnostics?',
-    enableBody: 'This will share your IP address with ipapi.co for location/carrier information. Speed tests use httpbin.org. No personal data is stored.',
+    enableBody: 'With your consent, your public IP address is sent to ipapi.co for approximate IP-based location and organization data. This does not read your SIM or mobile radio. Speed tests send test traffic to external measurement endpoints.',
     enableButton: 'Enable Diagnostics',
     disableButton: 'Disable External Diagnostics',
     enabledToastTitle: 'Network Diagnostics Enabled',
@@ -34,9 +34,9 @@ export const network = {
     estimationDescription: 'Results based on browser network estimation',
   },
   statusCards: {
-    networkType: 'Network Type',
-    ispCarrier: 'ISP/Carrier',
-    latency: 'Latency',
+    networkType: 'Browser Connection Category',
+    ispCarrier: 'Public IP Organization',
+    latency: 'Browser RTT estimate',
     estBandwidth: 'Est. Bandwidth',
     unknown: 'Unknown',
     loading: 'Loading...',
@@ -45,7 +45,7 @@ export const network = {
   tabs: {
     security: 'Security Analysis',
     speed: 'Speed Test',
-    carrier: 'Carrier Info',
+    carrier: 'IP & Browser Data',
     frequencies: 'Frequencies',
   },
   security: {
@@ -68,21 +68,23 @@ export const network = {
       },
       networkType: {
         name: 'Network Generation',
-        description: 'Connected via {{type}} network',
-        detailsWarning2g: 'WARNING: 2G networks have weak encryption and are vulnerable to IMSI catchers',
-        detailsCaution3g: 'CAUTION: 3G has some known vulnerabilities',
-        detailsSecure: '4G/5G networks have stronger encryption',
+        description: 'Browser-reported connection quality: {{type}}. This is not a cellular radio generation.',
+        detailsWarning2g: 'Not available in this browser build.',
+        detailsCaution3g: 'Not available in this browser build.',
+        detailsSecure: 'Not available in this browser build.',
+        detailsUnavailable: 'A browser cannot verify cellular radio technology, SIM identifiers, Cell ID, signal strength, or baseband state. A native Android telemetry provider is required.',
       },
       downgradeRisk: {
         name: 'Downgrade Attack Risk',
-        descriptionAlert: 'ALERT: You may be experiencing a forced network downgrade',
-        descriptionSafe: 'No forced downgrade detected',
+        descriptionAlert: 'Unavailable in this browser build',
+        descriptionSafe: 'Unavailable in this browser build',
+        descriptionUnavailable: 'The current browser APIs cannot determine whether a cellular radio downgrade occurred.',
         details: 'IMSI catchers often force phones to connect via 2G for easier interception',
       },
       latency: {
-        name: 'Connection Latency',
-        description: 'Current latency: {{rtt}}ms',
-        details: 'Abnormally high latency can indicate traffic interception or man-in-the-middle attacks',
+        name: 'Browser RTT estimate',
+        description: 'Browser-reported connection timing: {{rtt}}ms',
+        details: 'This is a browser/network-path timing estimate. High latency alone is not evidence of traffic interception or a man-in-the-middle attack.',
       },
       dataSaver: {
         name: 'Data Saver Mode',
@@ -138,7 +140,7 @@ export const network = {
   },
   carrier: {
     title: 'Carrier & Network Information',
-    description: 'Details about your current network connection',
+    description: 'Public-IP organization and browser connection context only; not SIM or connected-carrier data.',
     ipAddress: 'IP Address',
     ispOrganization: 'ISP/Organization',
     asn: 'ASN',
@@ -156,7 +158,7 @@ export const network = {
     disabled: 'Disabled',
     notAvailable: 'N/A',
     mobileOperatorsIn: 'Mobile Operators in {{country}}',
-    mobileOperatorsDescription: 'MCC {{mcc}} \u00b7 the carriers operating where you are located',
+    mobileOperatorsDescription: 'Public operator directory for {{country}} (MCC {{mcc}}); it does not identify your connected SIM or mobile operator.'
     refreshButton: 'Refresh Information',
     refreshedToastTitle: 'Carrier info refreshed',
   },
