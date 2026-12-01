@@ -260,13 +260,7 @@ export const getOperatorsByMcc = (mcc?: string | null): CountryOperators => {
   return match ?? DEFAULT_COUNTRY;
 };
 
-/** Pick a random operator from a country. */
-export const getRandomOperator = (country: CountryOperators): Operator => {
-  return country.operators[Math.floor(Math.random() * country.operators.length)];
-};
-
-/** Generate a realistic IMSI for a given country operator. */
-export const generateIMSIForCountry = (country: CountryOperators): string => {
-  const op = getRandomOperator(country);
-  return `${op.mcc}${op.mnc}${Math.random().toString().slice(2, 12)}`;
-};
+/**
+ * Operator entries in this file are a public reference directory only.
+ * Never choose a random operator or synthesize an IMSI to simulate SIM data.
+ */
