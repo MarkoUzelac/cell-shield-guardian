@@ -160,7 +160,6 @@ export const IMSITable = ({ records, maxRows = 10, onSuspiciousRecord }: IMSITab
             </motion.div>
           ))}
         </AnimatePresence>
-        </AnimatePresence>
       </div>
 
       {/* Desktop Table View */}
