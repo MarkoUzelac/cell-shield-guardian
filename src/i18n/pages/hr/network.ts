@@ -10,7 +10,7 @@ export const network = {
   },
   consent: {
     enableTitle: 'Omogućiti mrežnu dijagnostiku?',
-    enableBody: 'Ovo će podijeliti vašu IP adresu s ipapi.co radi podataka o lokaciji/operateru. Testovi brzine koriste httpbin.org. Osobni podaci se ne pohranjuju.',
+    enableBody: 'Uz vašu privolu javna IP adresa šalje se servisu ipapi.co radi približne IP-lokacije i podataka o organizaciji IP adrese. To ne čita SIM ni mobilni radio. Test brzine šalje testni promet vanjskim mjernim servisima.',
     enableButton: 'Omogući dijagnostiku',
     disableButton: 'Onemogući vanjsku dijagnostiku',
     enabledToastTitle: 'Mrežna dijagnostika omogućena',
@@ -83,7 +83,7 @@ export const network = {
       },
       latency: {
         name: 'Procjena RTT-a preglednika',
-        description: 'Trenutna latencija: {{rtt}} ms',
+        description: 'Vrijeme odziva veze koje prijavljuje preglednik: {{rtt}} ms',
         details: 'Ovo je vremenska procjena veze preglednika i mreže. Visoka latencija sama po sebi nije dokaz presretanja prometa ni napada posrednika (MITM).',
       },
       dataSaver: {
