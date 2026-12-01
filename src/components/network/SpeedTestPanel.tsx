@@ -162,7 +162,7 @@ export const SpeedTestPanel = ({ hasConsent }: { hasConsent: boolean }) => {
         latency,
         jitter,
         timestamp: new Date(),
-        serverLocation: 'Cloudflare Edge',
+        serverLocation: 'Cloudflare and HTTPBin endpoints',
       });
 
       toast({ title: t('components.network.speedTest.speedTestComplete'), description: t('components.network.speedTest.speedTestCompleteDescription', { download: download.toFixed(1), upload: upload.toFixed(1) }) });
