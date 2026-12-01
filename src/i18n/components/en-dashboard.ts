@@ -9,7 +9,9 @@ export const dashboard = {
     empty: 'No alerts at this time',
   },
   imsiTable: {
-    title: 'Live IMSI/TMSI Records',
+    title: 'Radio telemetry',
+    noRadioSourceTitle: 'No radio source connected',
+    noRadioSource: 'This browser build cannot read SIM IMSI/TMSI, Cell ID, or baseband signal data. No radio scan or threat conclusion is available.',
     unmuteAria: 'Unmute alerts',
     muteAria: 'Mute alerts',
     showAria: 'Show IMSI values',
@@ -39,6 +41,8 @@ export const dashboard = {
   },
   radarDisplay: {
     signals: 'Signals',
+    noSource: 'NO RADIO SOURCE',
+    unavailable: 'UNAVAILABLE',
     threats: '{{count, number}} threats',
     active: 'ACTIVE',
     idle: 'IDLE',
