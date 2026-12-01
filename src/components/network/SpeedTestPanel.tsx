@@ -305,9 +305,7 @@ export const SpeedTestPanel = ({ hasConsent }: { hasConsent: boolean }) => {
               </div>
               <div className="flex justify-between">
                 <span className="text-muted-foreground">{t('components.network.speedTest.securityCheck')}</span>
-                <span className={result.latency > 500 ? 'text-destructive' : 'text-success'}>
-                  {result.latency > 500 ? t('components.network.speedTest.possibleInterception') : t('components.network.speedTest.normalLatency')}
-                </span>
+                <span className="text-muted-foreground">{t('components.network.speedTest.securityNotAssessed')}</span>
               </div>
             </div>
 
