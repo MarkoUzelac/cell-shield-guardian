@@ -5,6 +5,7 @@ export const network = {
   speedTest: {
     enableDiagnosticsFirst: 'Najprije omogućite dijagnostiku',
     testCancelled: 'Test otkazan',
+    testFailed: 'Mjerenje nije dovršeno. Nije izrađen procijenjeni ni simulirani rezultat.'
     speedTestComplete: 'Test brzine završen',
     speedTestCompleteDescription: '↓{{download}} ↑{{upload}} Mb/s',
     title: 'Precizni test brzine',
