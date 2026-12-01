@@ -50,7 +50,7 @@ export const SpeedTestPanel = ({ hasConsent }: { hasConsent: boolean }) => {
         // Skip failed pings
       }
     }
-    if (pings.length === 0) return { latency: 0, jitter: 0 };
+    if (pings.length === 0) throw new Error('No latency probe completed; no latency or jitter result is available.');
     
     const avg = pings.reduce((a, b) => a + b, 0) / pings.length;
     const jitter = pings.length > 1
@@ -96,8 +96,7 @@ export const SpeedTestPanel = ({ hasConsent }: { hasConsent: boolean }) => {
     }
 
     if (speeds.length === 0) {
-      // Fallback: use Network Information API
-      return getConnection()?.downlink ?? 0;
+      throw new Error('No download endpoint completed; no download speed result is available.');
     }
 
     // Return the average of successful tests
@@ -110,16 +109,17 @@ export const SpeedTestPanel = ({ hasConsent }: { hasConsent: boolean }) => {
       crypto.getRandomValues(data);
       
       const start = performance.now();
-      await fetch(UPLOAD_ENDPOINT, {
+      const response = await fetch(UPLOAD_ENDPOINT, {
         method: 'POST',
         body: data,
         signal,
         mode: 'cors',
       });
+      if (!response.ok) throw new Error(`Upload endpoint returned ${response.status}`);
       const elapsed = (performance.now() - start) / 1000;
       return (data.length * 8) / (elapsed * 1000000);
-    } catch {
-      return (getConnection()?.downlink ?? 0) * 0.3;
+    } catch (error) {
+      throw error instanceof Error ? error : new Error('Upload measurement failed.');
     }
   }, []);
 
@@ -134,6 +134,7 @@ export const SpeedTestPanel = ({ hasConsent }: { hasConsent: boolean }) => {
     setIsTesting(true);
     setProgress(0);
     setLiveSpeed(0);
+    setResult(null);
 
     try {
       // Phase 1: Latency
@@ -168,6 +169,9 @@ export const SpeedTestPanel = ({ hasConsent }: { hasConsent: boolean }) => {
     } catch (e) {
       if (e instanceof Error && e.name === 'AbortError') {
         toast({ title: t('components.network.speedTest.testCancelled'), variant: "destructive" });
+      } else {
+        setPhase('idle');
+        toast({ title: t('components.network.speedTest.testFailed'), variant: "destructive" });
       }
     } finally {
       setIsTesting(false);
