@@ -10,7 +10,7 @@ export const network = {
   },
   consent: {
     enableTitle: 'Enable Network Diagnostics?',
-    enableBody: 'This will share your IP address with ipapi.co for location/carrier information. Speed tests use httpbin.org. No personal data is stored.',
+    enableBody: 'With your consent, your public IP address is sent to ipapi.co for approximate IP-based location and organization data. This does not read your SIM or mobile radio. Speed tests send test traffic to external measurement endpoints.',
     enableButton: 'Enable Diagnostics',
     disableButton: 'Disable External Diagnostics',
     enabledToastTitle: 'Network Diagnostics Enabled',
@@ -83,7 +83,7 @@ export const network = {
       },
       latency: {
         name: 'Browser RTT estimate',
-        description: 'Current latency: {{rtt}}ms',
+        description: 'Browser-reported connection timing: {{rtt}}ms',
         details: 'This is a browser/network-path timing estimate. High latency alone is not evidence of traffic interception or a man-in-the-middle attack.',
       },
       dataSaver: {
