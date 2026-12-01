@@ -36,7 +36,7 @@ export const network = {
   statusCards: {
     networkType: 'Browser Connection Category',
     ispCarrier: 'Public IP Organization',
-    latency: 'Latency',
+    latency: 'Browser RTT estimate',
     estBandwidth: 'Est. Bandwidth',
     unknown: 'Unknown',
     loading: 'Loading...',
@@ -82,9 +82,9 @@ export const network = {
         details: 'IMSI catchers often force phones to connect via 2G for easier interception',
       },
       latency: {
-        name: 'Connection Latency',
+        name: 'Browser RTT estimate',
         description: 'Current latency: {{rtt}}ms',
-        details: 'Abnormally high latency can indicate traffic interception or man-in-the-middle attacks',
+        details: 'This is a browser/network-path timing estimate. High latency alone is not evidence of traffic interception or a man-in-the-middle attack.',
       },
       dataSaver: {
         name: 'Data Saver Mode',
