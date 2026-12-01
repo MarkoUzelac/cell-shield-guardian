@@ -5,6 +5,7 @@ export const network = {
   speedTest: {
     enableDiagnosticsFirst: 'Enable diagnostics first',
     testCancelled: 'Test cancelled',
+    testFailed: 'The measurement could not be completed. No estimated or synthetic result was created.',
     speedTestComplete: 'Speed test complete',
     speedTestCompleteDescription: '↓{{download}} ↑{{upload}} Mbps',
     title: 'Precision Speed Test',
