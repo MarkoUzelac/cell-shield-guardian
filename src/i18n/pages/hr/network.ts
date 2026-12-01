@@ -36,7 +36,7 @@ export const network = {
   statusCards: {
     networkType: 'Kategorija veze preglednika',
     ispCarrier: 'Organizacija javne IP adrese',
-    latency: 'Latencija',
+    latency: 'Procjena RTT-a preglednika',
     estBandwidth: 'Procj. propusnost',
     unknown: 'Nepoznato',
     loading: 'Učitavanje...',
@@ -82,9 +82,9 @@ export const network = {
         details: 'IMSI hvatači često prisiljavaju telefone na spajanje putem 2G radi lakšeg presretanja',
       },
       latency: {
-        name: 'Latencija veze',
+        name: 'Procjena RTT-a preglednika',
         description: 'Trenutna latencija: {{rtt}} ms',
-        details: 'Neuobičajeno visoka latencija može ukazivati na presretanje prometa ili napad posrednika (MITM)',
+        details: 'Ovo je vremenska procjena veze preglednika i mreže. Visoka latencija sama po sebi nije dokaz presretanja prometa ni napada posrednika (MITM).',
       },
       dataSaver: {
         name: 'Način štednje podataka',
