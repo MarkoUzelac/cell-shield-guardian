@@ -9,7 +9,9 @@ export const dashboard = {
     empty: 'Trenutno nema upozorenja',
   },
   imsiTable: {
-    title: 'Zapisi IMSI/TMSI uživo',
+    title: 'Radio telemetrija',
+    noRadioSourceTitle: 'Nije spojen radio izvor',
+    noRadioSource: 'Ova verzija u pregledniku ne može čitati IMSI/TMSI sa SIM-a, ID bazne stanice ni signal basebanda. Radio skeniranje i zaključci o prijetnjama nisu dostupni.',
     unmuteAria: 'Uključi zvuk upozorenja',
     muteAria: 'Isključi zvuk upozorenja',
     showAria: 'Prikaži IMSI vrijednosti',
@@ -39,6 +41,8 @@ export const dashboard = {
   },
   radarDisplay: {
     signals: 'Signali',
+    noSource: 'NEMA RADIO IZVORA',
+    unavailable: 'NEDOSTUPNO',
     threats: '{{count, number}} prijetnji',
     active: 'AKTIVNO',
     idle: 'MIROVANJE',
